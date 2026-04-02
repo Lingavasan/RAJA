@@ -7,6 +7,12 @@
 # SPDX-License-Identifier: (BSD-3-Clause)
 ###############################################################################
 
+workflow:
+  name: '$GITHUB_PIPELINE_NAME'
+
+stages:
+  - build-and-test
+
 .build-and-test:
   stage: build-and-test
   variables:
