@@ -32,7 +32,8 @@ nvidia-grace-nvhpc:
   script:
     - spack external find
     - spack compiler list
-    - spack install raja %nvhpc
+    - spack install --test=root raja %nvhpc
+    - spack test raja
 
 nvidia-grace-hopper-nvhpc-cuda-13.1:
   extends: [.build-and-test]
@@ -41,7 +42,8 @@ nvidia-grace-hopper-nvhpc-cuda-13.1:
   script:
     - spack external find
     - spack compiler list
-    - spack install raja +cuda cuda_arch=90 %nvhpc
+    - spack install --test=root raja +cuda cuda_arch=90 %nvhpc
+    - spack test raja
 
 intel-pvc:
   extends: [.build-and-test]
@@ -55,4 +57,5 @@ intel-pvc:
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
     - spack external find
     - spack compiler list
-    - spack install raja +sycl %oneapi
+    - spack install --test=root raja +sycl %oneapi
+    - spack test raja
