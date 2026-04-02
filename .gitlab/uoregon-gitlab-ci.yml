@@ -1,0 +1,52 @@
+###############################################################################
+# Copyright (c) Lawrence Livermore National Security, LLC and other
+# RAJA Project Developers. See top-level LICENSE and COPYRIGHT
+# files for dates and other details. No copyright assignment is required
+# to contribute to RAJA.
+#
+# SPDX-License-Identifier: (BSD-3-Clause)
+###############################################################################
+
+.build-and-test:
+  stage: build-and-test
+  variables:
+    GIT_STRATEGY: fetch
+    GIT_DEPTH: 1
+    GIT_SUBMODULE_STRATEGY: recursive
+    SPACK_BRANCH: "v1.1.1"
+  before_script:
+    - apt-get update && apt-get install -y git cmake python3
+    - git clone --depth 1 https://github.com/spack/spack.git -b ${SPACK_BRANCH}
+    - . spack/share/spack/setup-env.sh
+
+nvidia-grace-nvhpc:
+  extends: [.build-and-test]
+  tags: [grace]
+  image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
+  script:
+    - spack external find nvhpc
+    - spack compiler list
+    - spack install raja %nvhpc
+
+nvidia-grace-hopper-nvhpc-cuda-13.1:
+  extends: [.build-and-test]
+  tags: [nvidia-gh200]
+  image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
+  script:
+    - spack external find nvhpc
+    - spack compiler list
+    - spack install raja +cuda cuda_arch=90 %nvhpc
+
+intel-pvc:
+  extends: [.build-and-test]
+  tags: [intel-data-center-max-1100]
+  image: intel/oneapi-basekit:2025.3.0-0-devel-ubuntu24.04
+  variables:
+    SPEC: "+sycl %c,cxx,fortran=oneapi"
+    SPACK_YAML: scripts/spack/environments/ubuntu_2404_oneapi/spack.yaml
+  script:
+    - sycl-ls
+    - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
+    - spack external find intel-oneapi-compilers
+    - spack compiler list
+    - spack install raja +sycl %oneapi
