@@ -25,7 +25,7 @@ stages:
     - git clone --depth 1 https://github.com/spack/spack.git -b ${SPACK_BRANCH}
     - . spack/share/spack/setup-env.sh
 
-nvidia-grace-nvhpc:
+nvidia-grace-nvhpc-26.3:
   extends: [.build-and-test]
   tags: [grace]
   image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
@@ -35,17 +35,17 @@ nvidia-grace-nvhpc:
     - spack install raja %nvhpc
     - spack test run raja
 
-nvidia-grace-hopper-nvhpc-cuda-13.1:
+nvidia-grace-hopper-nvhpc-25.11-cuda-13.0:
   extends: [.build-and-test]
   tags: [nvidia-gh200]
-  image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
+  image: nvcr.io/nvidia/nvhpc:25.11-devel-cuda13.0-ubuntu24.04
   script:
     - spack external find
     - spack compiler list
     - spack install raja +cuda cuda_arch=90 %nvhpc
     - spack test run raja
 
-intel-pvc:
+intel-pvc-oneapi-2025.3.0:
   extends: [.build-and-test]
   tags: [intel-data-center-max-1100]
   image: intel/oneapi-basekit:2025.3.0-0-devel-ubuntu24.04
