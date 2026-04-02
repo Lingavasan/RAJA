@@ -30,7 +30,7 @@ nvidia-grace-nvhpc:
   tags: [grace]
   image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
   script:
-    - spack external find nvhpc
+    - spack external find
     - spack compiler list
     - spack install raja %nvhpc
 
@@ -39,7 +39,7 @@ nvidia-grace-hopper-nvhpc-cuda-13.1:
   tags: [nvidia-gh200]
   image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
   script:
-    - spack external find nvhpc
+    - spack external find
     - spack compiler list
     - spack install raja +cuda cuda_arch=90 %nvhpc
 
@@ -53,6 +53,6 @@ intel-pvc:
   script:
     - sycl-ls
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
-    - spack external find intel-oneapi-compilers
+    - spack external find
     - spack compiler list
     - spack install raja +sycl %oneapi
