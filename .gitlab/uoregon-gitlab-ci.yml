@@ -21,7 +21,7 @@ stages:
     GIT_SUBMODULE_STRATEGY: recursive
     SPACK_BRANCH: "v1.1.1"
   before_script:
-    - apt-get update && apt-get install -y git cmake python3 libc6 libc6-dev
+    - apt-get update && apt-get install -y git cmake python3 python3-dev libc6 libc6-dev
     - git clone --depth 1 https://github.com/spack/spack.git -b ${SPACK_BRANCH}
     - . spack/share/spack/setup-env.sh
 
@@ -41,7 +41,6 @@ nvidia-gh-nvhpc-26.3-cuda-13.1:
   image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
   script:
     - spack external find
-    - spack external find libiconv
     - spack compiler list
     - spack install raja +cuda cuda_arch=90 %nvhpc ^libiconv%gcc 
     - spack test run raja
