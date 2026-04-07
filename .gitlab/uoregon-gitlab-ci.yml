@@ -32,7 +32,7 @@ nvidia-grace:
   script:
     - spack external find
     - spack compiler list
-    - spack install raja %nvhpc
+    - spack install raja %gcc
     - spack test run raja
 
 nvidia-gh-nvhpc-26.3-cuda-13.1:
