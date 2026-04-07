@@ -25,10 +25,10 @@ stages:
     - git clone --depth 1 https://github.com/spack/spack.git -b ${SPACK_BRANCH}
     - . spack/share/spack/setup-env.sh
 
-nvidia-gg-nvhpc-26.1:
+nvidia-grace:
   extends: [.build-and-test]
   tags: [grace]
-  image: nvcr.io/nvidia/nvhpc:26.1-devel-cuda13.1-ubuntu24.04
+  image: ubuntu:latest
   script:
     - spack external find
     - spack compiler list
