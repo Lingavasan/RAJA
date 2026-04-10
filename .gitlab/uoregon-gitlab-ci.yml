@@ -35,12 +35,23 @@ nvidia-grace:
     - spack install raja %gcc
     - spack test run raja
 
-nvidia-gh-nvhpc-26.3-cuda-13.1:
+# nvidia-gh-nvhpc-26.3-cuda-13.1:
+#   extends: [.build-and-test]
+#   tags: [nvidia-gh200]
+#   image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
+#   script:
+#     - spack external find
+#     - spack compiler list
+#     - spack install raja +cuda cuda_arch=90 %nvhpc ^libiconv%gcc 
+#     - spack test run raja
+
+nvidia-gh-nvhpc-25.11-cuda-12.9:
   extends: [.build-and-test]
   tags: [nvidia-gh200]
-  image: nvcr.io/nvidia/nvhpc:26.3-devel-cuda13.1-ubuntu24.04
+  image: nvcr.io/nvidia/nvhpc:25.11-runtime-cuda12.9-ubuntu24.04
   script:
     - spack external find
+    - spack external find cuda
     - spack compiler list
     - spack install raja +cuda cuda_arch=90 %nvhpc ^libiconv%gcc 
     - spack test run raja
