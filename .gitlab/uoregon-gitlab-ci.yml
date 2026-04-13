@@ -29,14 +29,14 @@ stages:
     - . spack/share/spack/setup-env.sh
     - spack repo set --destination ${SPACK_PACKAGES_PATH} builtin
 
-nvidia-grace:
+nvidia-grace-gcc-ubuntu-latest:
   extends: [.build-and-test]
   tags: [grace]
   image: ubuntu:latest
   script:
     - spack external find
     - spack compiler list
-    - spack install raja %gcc
+    - spack install raja %c,%cxx,%fortran=gcc
     - spack test run raja
 
 # TODO(CJB): 
@@ -58,7 +58,7 @@ nvidia-gh-nvhpc-25.11-cuda-12.9:
     - spack external find
     - spack external find cuda
     - spack compiler list
-    - spack install raja +cuda cuda_arch=90 %nvhpc ^libiconv%gcc 
+    - spack install raja +cuda cuda_arch=90 %c,cxx,fortran=nvhpc ^libiconv%gcc 
     - spack test run raja
 
 intel-pvc-oneapi-2025.3.0:
@@ -73,5 +73,5 @@ intel-pvc-oneapi-2025.3.0:
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
     - spack external find
     - spack compiler list
-    - spack install raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %oneapi
+    - spack install raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx,fortran=oneapi
     - spack test run raja
