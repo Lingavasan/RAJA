@@ -25,7 +25,7 @@ stages:
   before_script:
     - apt-get update && apt-get install -y git cmake python3 python3-dev libc6 libc6-dev
     - git clone --depth 1 https://github.com/spack/spack.git -b ${SPACK_BRANCH}
-    - git clone --depth 1 https://github.com/spack/spack-packages.git -b ${SPACK_PACKAGES_BRANCH} ${SPACK_PACKAGES_PATH}
+    - git clone --depth 1 https://github.com/balos1/spack-packages.git -b ${SPACK_PACKAGES_BRANCH} ${SPACK_PACKAGES_PATH}
     - . spack/share/spack/setup-env.sh
     - spack repo set --destination ${SPACK_PACKAGES_PATH} builtin
 
@@ -39,6 +39,7 @@ nvidia-grace:
     - spack install raja %gcc
     - spack test run raja
 
+# TODO(CJB): 
 # nvidia-gh-nvhpc-26.3-cuda-13.1:
 #   extends: [.build-and-test]
 #   tags: [nvidia-gh200]
