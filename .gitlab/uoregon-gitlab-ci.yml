@@ -36,7 +36,7 @@ nvidia-grace-gcc-ubuntu-latest:
   script:
     - spack external find
     - spack compiler list
-    - spack install raja %c,%cxx,%fortran=gcc
+    - spack install raja %c,cxx=gcc
     - spack test run raja
 
 # TODO(CJB): 
@@ -47,7 +47,7 @@ nvidia-grace-gcc-ubuntu-latest:
 #   script:
 #     - spack external find
 #     - spack compiler list
-#     - spack install raja +cuda cuda_arch=90 %nvhpc ^libiconv%gcc 
+#     - spack install raja +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
 #     - spack test run raja
 
 nvidia-gh-nvhpc-25.11-cuda-12.9:
@@ -58,7 +58,7 @@ nvidia-gh-nvhpc-25.11-cuda-12.9:
     - spack external find
     - spack external find cuda
     - spack compiler list
-    - spack install raja +cuda cuda_arch=90 %c,cxx,fortran=nvhpc ^libiconv%gcc 
+    - spack install raja +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
     - spack test run raja
 
 intel-pvc-oneapi-2025.3.0:
@@ -66,12 +66,12 @@ intel-pvc-oneapi-2025.3.0:
   tags: [intel-data-center-max-1100]
   image: intel/oneapi-basekit:2025.3.0-0-devel-ubuntu24.04
   variables:
-    SPEC: "+sycl %c,cxx,fortran=oneapi"
+    SPEC: "+sycl %c,cxx=oneapi"
     SPACK_YAML: scripts/spack/environments/ubuntu_2404_oneapi/spack.yaml
   script:
     - sycl-ls
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
     - spack external find
     - spack compiler list
-    - spack install raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx,fortran=oneapi
+    - spack install raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx=oneapi
     - spack test run raja
