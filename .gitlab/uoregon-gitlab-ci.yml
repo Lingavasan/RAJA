@@ -28,6 +28,7 @@ stages:
     - git clone --depth 1 https://github.com/balos1/spack-packages.git -b ${SPACK_PACKAGES_BRANCH} ${SPACK_PACKAGES_PATH}
     - . spack/share/spack/setup-env.sh
     - spack repo set --destination ${SPACK_PACKAGES_PATH} builtin
+    - spack repo update builtin
 
 nvidia-grace-gcc-ubuntu-latest:
   extends: [.build-and-test]
