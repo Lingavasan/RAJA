@@ -92,3 +92,4 @@ intel-pvc-oneapi-2025.3.0:
     - spack external find
     - spack compiler list
     - spack develop -p ${CI_PROJECT_DIR} raja
+    - spack install --test=root
