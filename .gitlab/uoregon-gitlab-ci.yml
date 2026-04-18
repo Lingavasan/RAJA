@@ -57,7 +57,7 @@ nvidia-grace-gcc-ubuntu-latest:
   script:
     - spack external find
     - spack compiler list
-    - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja %c,cxx=gcc
+    - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop %c,cxx=gcc
 
 # TODO(CJB): 
 # nvidia-gh-nvhpc-26.3-cuda-13.1:
@@ -67,7 +67,7 @@ nvidia-grace-gcc-ubuntu-latest:
 #   script:
 #     - spack external find
 #     - spack compiler list
-#     - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
+#     - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
 
 nvidia-gh-nvhpc-25.11-cuda-12.9:
   extends: [.build-and-test]
@@ -77,7 +77,7 @@ nvidia-gh-nvhpc-25.11-cuda-12.9:
     - spack external find
     - spack external find cuda
     - spack compiler list
-    - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
+    - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
 
 intel-pvc-oneapi-2025.3.0:
   extends: [.build-and-test]

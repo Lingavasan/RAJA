@@ -1,3 +1,3 @@
 spack:
   specs:
-  - raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx=oneapi
+  - raja@develop +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx=oneapi
