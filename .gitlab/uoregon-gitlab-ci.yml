@@ -84,11 +84,11 @@ intel-pvc-oneapi-2025.3.0:
   tags: [intel-data-center-max-1100]
   image: intel/oneapi-basekit:2025.3.0-0-devel-ubuntu24.04
   variables:
-    SPACK_YAML: scripts/spack/environments/ubuntu_2404_oneapi/spack.yaml
+    SPACK_ENVIRONMENT_PATH: scripts/spack/environments/ubuntu_2404_oneapi/
   script:
     - sycl-ls
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
-    - spack env activate ${SPACK_YAML}
+    - spack env activate ${SPACK_ENVIRONMENT_PATH}
     - spack external find
     - spack compiler list
     - spack develop -p ${CI_PROJECT_DIR} raja
