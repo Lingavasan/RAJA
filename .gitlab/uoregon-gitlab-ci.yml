@@ -45,15 +45,13 @@ stages:
     - git clone --depth 1 ${SPACK_PACKAGES_PATH} -b ${SPACK_PACKAGES_BRANCH}
     - . spack/share/spack/setup-env.sh
     - spack repo set --destination spack-packages builtin
-    - spack repo update builtin
-    - spack repo list
+    - spack location --repo builtin
 
 nvidia-grace-gcc-ubuntu-latest:
   extends: [.build-and-test]
   tags: [grace]
   image: ubuntu:latest
   script:
-    - which gcc
     - spack external find
     - spack compiler find
     - spack compiler list
