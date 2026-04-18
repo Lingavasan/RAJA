@@ -73,7 +73,7 @@ nvidia-gh-nvhpc-25.11-cuda-12.9:
   image: nvcr.io/nvidia/nvhpc:25.11-runtime-cuda12.9-ubuntu24.04
   script:
     - spack external find
-    - spack external find cuda
+    - spack external find nvhpc $(which nvc)../
     - spack compiler list
     - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
 
@@ -87,8 +87,6 @@ intel-pvc-oneapi-2025.3.0:
     - sycl-ls
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
     - spack env activate ${SPACK_ENVIRONMENT_PATH}
-    - spack external find
-    - spack compiler list
-    - spack config blame
+    # - spack config blame
     - spack develop -p ${CI_PROJECT_DIR} raja
     - spack install --test=root
