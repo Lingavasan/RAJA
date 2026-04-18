@@ -53,7 +53,9 @@ nvidia-grace-gcc-ubuntu-latest:
   tags: [grace]
   image: ubuntu:latest
   script:
+    - which gcc
     - spack external find
+    - spack compiler find
     - spack compiler list
     - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop %c,cxx=gcc
 
@@ -74,6 +76,7 @@ nvidia-gh-nvhpc-25.11-cuda-12.9:
   script:
     - spack external find
     - spack external find nvhpc $(which nvc)../
+    - spack compiler find $(which nvc)
     - spack compiler list
     - spack dev-build -d ${CI_PROJECT_DIR} --test=root raja@develop +cuda cuda_arch=90 %c,cxx=nvhpc ^libiconv%gcc 
 
