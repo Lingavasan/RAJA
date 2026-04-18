@@ -1,0 +1,8 @@
+spack:
+  specs:
+  - raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx=oneapi
+  
+  develop:
+    raja:
+      spec: raja
+      path: /raja

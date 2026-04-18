@@ -7,20 +7,34 @@
 # SPDX-License-Identifier: (BSD-3-Clause)
 ###############################################################################
 
-workflow:
-  name: '$GITHUB_PIPELINE_NAME'
+###############################################################################
+# VARIABLES
+###############################################################################
+
+variables:
+  # GIT_STRATEGY: fetch
+  # GIT_DEPTH: 1
+  GIT_SUBMODULE_STRATEGY: normal
+  GIT_SUBMODULE_DEPTH: 1
+  GIT_SUBMODULE_UPDATE_FLAGS: --jobs 3
+  GIT_SUBMODULE_PATHS: tpl/desul scripts/radiuss-spack-configs scripts/uberenv
+
+###############################################################################
+# MAIN PIPELINE STAGES
+###############################################################################
 
 stages:
   - build-and-test
+
+###############################################################################
+# JOBS
+###############################################################################
 
 .build-and-test:
   stage: build-and-test
   rules:
     - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "balos1/add-uoregon-gitlab-ci"'
   variables:
-    GIT_STRATEGY: fetch
-    GIT_DEPTH: 1
-    GIT_SUBMODULE_STRATEGY: recursive
     SPACK_PATH: "https://github.com/spack/spack.git"
     SPACK_BRANCH: "v1.1.1"
     SPACK_PACKAGES_PATH: "https://github.com/balos1/spack-packages.git" 
@@ -70,11 +84,12 @@ intel-pvc-oneapi-2025.3.0:
   tags: [intel-data-center-max-1100]
   image: intel/oneapi-basekit:2025.3.0-0-devel-ubuntu24.04
   variables:
-    SPEC: "+sycl %c,cxx=oneapi"
-    # SPACK_YAML: scripts/spack/environments/ubuntu_2404_oneapi/spack.yaml
+    SPACK_YAML: scripts/spack/environments/ubuntu_2404_oneapi/spack.yaml
   script:
+    - ls
     - sycl-ls
     - export ONEAPI_DEVICE_SELECTOR=level_zero:gpu
+    - spack env activate ${SPACK_YAML}
     - spack external find
     - spack compiler list
-    - spack install --test=root raja +sycl cxxflags="-fsycl -fsycl-unnamed-lambda" %c,cxx=oneapi
+    - spack install --test=root
