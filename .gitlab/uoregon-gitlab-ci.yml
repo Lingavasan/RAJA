@@ -43,12 +43,10 @@ stages:
     - apt-get update && apt-get install -y git cmake python3 python3-dev libc6 libc6-dev
     - git clone --depth 1 ${SPACK_PATH} -b ${SPACK_BRANCH}
     - git clone --depth 1 ${SPACK_PACKAGES_PATH} -b ${SPACK_PACKAGES_BRANCH}
-    - pushd spack-packages
-    - git rev-parse --abbrev-ref HEAD
-    - popd
     - . spack/share/spack/setup-env.sh
     - spack repo set --destination spack-packages builtin
     - spack repo update builtin
+    - spack repo list
 
 nvidia-grace-gcc-ubuntu-latest:
   extends: [.build-and-test]
@@ -91,5 +89,6 @@ intel-pvc-oneapi-2025.3.0:
     - spack env activate ${SPACK_ENVIRONMENT_PATH}
     - spack external find
     - spack compiler list
+    - spack config blame
     - spack develop -p ${CI_PROJECT_DIR} raja
     - spack install --test=root
